@@ -18,7 +18,7 @@ def main() -> None:
         result = calculator.evaluate(expression)
         if result is not None:
             to_print = format_json_output(expression, result)
-            print(to_print)
+            print(f"printing {to_print}")
         else:
             print("Error: Expression is empty or contains only whitespace.")
     except Exception as e:

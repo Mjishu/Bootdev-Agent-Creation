@@ -3,10 +3,10 @@ import io
 
 MAX_CHARS = 10000
 
-schema_get_files_content = {
+schema_get_file_content = {
     "type": "function",
     "function": {
-        "name": "get_files_content",
+        "name": "get_file_content",
         "description": "Reads file content for specified file provided",
         "parameters": {
             "type": "object",
@@ -41,6 +41,6 @@ def get_file_content(working_directory: str, file_path: str) -> str:
             if file.read(1):
                 content += f'[...File "{file_path}" truncated at {MAX_CHARS} characters]'
 
-        return content
+        return f'{content}'
     except Exception as e:
         return f"Error: attempted to read file but got {e} error"

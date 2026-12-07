@@ -42,8 +42,6 @@ def get_files_info(working_directory: str, directory: str = ".") -> str:
 
             size = stats.st_size
             is_dir = os.path.isdir(item_path)
-            print(f"- {item}: file_size={size} bytes, is_dir={is_dir}")
+            return f"- {item}: file_size={size} bytes, is_dir={is_dir}"
     except Exception as e:
         return f"Error: {e}"
-
-get_files_info("calculator",'.')

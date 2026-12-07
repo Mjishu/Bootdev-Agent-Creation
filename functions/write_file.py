@@ -28,14 +28,15 @@ def write_file(working_directory: str, file_path: str, content: str) -> str:
                 
         valid_target_dir = os.path.commonpath([absolute_path,target_file]) == absolute_path
         
-        if (os.path.isfile(target_file)) != True:
-            return f'Error: Cannot list "{file_path}" it is not a file'
+        os.makedirs(os.path.dirname(target_file),exist_ok=True)
+
+        if (os.path.isdir(target_file)):
+            return f'Error: Cannot write "{file_path}" it is not a file'
         
         if (valid_target_dir != True):
             return f'Error: Cannot list "{file_path}" as it is outside the permitted scope'
 
         ## make sure parent dir exists
-        os.makedirs(absolute_path,exist_ok=True)
 
         with open(target_file,"w") as f:
             f.write(content)
